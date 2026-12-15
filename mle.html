@@ -11,85 +11,119 @@
   <meta name="description" content="Membrane Lithium Extraction recovers lithium from any aqueous source at any concentration. Continuous, modular, throughput-bound rather than concentration-bound.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0A0C0B; --surface: #0F1210; --surface-2: #141814; --surface-3: #1C2219;
-      --border: #1F2820; --border-hi: #2A3828;
-      --green: #3AE87A; --green-dim: #28C45C; --green-light: #7FFFB8;
-      --amber: #E8A83A;
-      --text: #F0F4F1; --muted: #8A9E8F; --dim: #748C80; --error: #E84A3A;
+      /* brand book v1.0 */
+      --lithium-blue: #16A3FB;   /* primary */
+      --aqua-mint:    #64E5BC;   /* primary */
+      --deep-water:   #0B2A45;
+      --deep-blue:    #007BFF;
+      --fresh-green:  #5FF093;
+      --mist:         #EEF7FB;
+      --brand-gradient: linear-gradient(135deg, #5FF093 0%, #1EB4F0 50%, #007BFF 100%);
+
+      /* surfaces and text */
+      --bg: #FFFFFF;
+      --surface: var(--mist);
+      --surface-2: #FFFFFF;      /* cards: white on Mist (brief value #E4F0F6 read as grey) */
+      --surface-3: #D8E8F0;
+      --border: #D6E4EC;
+      --border-hi: #BCD2DE;
+      --text: var(--deep-water);
+      --muted: #4A6075;
+      --dim: #5F7285;            /* darkened from #7A8C9C: 4.96:1 on white */
+      --on-dark: #FFFFFF;
+      --on-dark-muted: #B7C8D6;
+
+      /* technology accents (from the deck diagrams; M.L.E. / D.C.M. labels and chips only) */
+      --mle: #40ABB8;  --mle-soft: #9FD4DB;
+      --dcm: #4CA393;  --dcm-soft: #A7DBC3;
+
+      /* accessible text shades of the accents (brand blues fail 4.5:1 as small text on white) */
+      --green-ink: #0062CC;      /* Deep Blue, darkened: 5.80:1 on white */
+      --amber-ink: #2A7A6B;      /* D.C.M., darkened: 5.13:1 on white */
+
+      /* legacy names remapped so existing rules keep working */
+      --green: var(--lithium-blue);
+      --green-dim: var(--deep-blue);
+      --green-light: var(--aqua-mint);
+      --amber: var(--dcm);
+      --amber-dim: #3E8F80;
+      --amber-muted: rgba(76,163,147,0.12);
+      --blue-muted: rgba(22,163,251,0.10);
+      --error: #D64545;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); overflow-x: hidden; }
+    body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); overflow-x: hidden; }
     :focus-visible { outline: 2px solid var(--green-light); outline-offset: 3px; }
 
-    .eyebrow { font-family:'Inter',sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:0.875rem; display:inline-block; }
-    .section-heading { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.75rem,3.5vw,2.5rem); font-weight:700; letter-spacing:-0.03em; color:var(--text); line-height:1.15; }
+    .eyebrow { font-family:'Inter', Arial, sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--green-ink); margin-bottom:0.875rem; display:inline-block; }
+    .section-heading { font-family:'Saira', Arial, sans-serif; font-size:clamp(1.75rem,3.5vw,2.5rem); font-weight:600; letter-spacing:-0.03em; color:var(--text); line-height:1.15; }
 
-    .btn-primary { display:inline-block; font-family:'Inter',sans-serif; font-size:0.9375rem; font-weight:600; letter-spacing:0.03em; color:#0A0C0B; background:var(--green); padding:0.8125rem 1.875rem; border-radius:4px; text-decoration:none; border:none; cursor:pointer; transition:background 0.2s ease,transform 0.15s ease; }
+    .btn-primary { display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:0.9375rem; font-weight:600; letter-spacing:0.03em; color:var(--deep-water); background:var(--green); padding:0.8125rem 1.875rem; border-radius:4px; text-decoration:none; border:none; cursor:pointer; transition:background 0.2s ease,transform 0.15s ease; }
     .btn-primary:hover { background:var(--green-dim); }
     .btn-primary:active { transform:scale(0.97); }
-    .btn-outline { display:inline-block; font-family:'Inter',sans-serif; font-size:0.875rem; font-weight:600; letter-spacing:0.04em; color:var(--green); border:1px solid var(--green); padding:0.625rem 1.5rem; border-radius:4px; text-decoration:none; transition:background 0.2s ease,transform 0.15s ease; }
-    .btn-outline:hover { background:rgba(58,232,122,0.1); }
+    .btn-outline { display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:0.875rem; font-weight:600; letter-spacing:0.04em; color:var(--green-ink); border:1px solid var(--green); padding:0.625rem 1.5rem; border-radius:4px; text-decoration:none; transition:background 0.2s ease,transform 0.15s ease; }
+    .btn-outline:hover { background:rgba(22,163,251,0.1); }
     .btn-outline:active { transform:scale(0.97); }
-    .btn-outline-amber { display:inline-block; font-family:'Inter',sans-serif; font-size:0.875rem; font-weight:600; letter-spacing:0.04em; color:var(--amber); border:1px solid rgba(232,168,58,0.5); padding:0.625rem 1.5rem; border-radius:4px; text-decoration:none; transition:background 0.2s ease,transform 0.15s ease; }
-    .btn-outline-amber:hover { background:rgba(232,168,58,0.08); }
+    .btn-outline-amber { display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:0.875rem; font-weight:600; letter-spacing:0.04em; color:var(--amber-ink); border:1px solid rgba(76,163,147,0.5); padding:0.625rem 1.5rem; border-radius:4px; text-decoration:none; transition:background 0.2s ease,transform 0.15s ease; }
+    .btn-outline-amber:hover { background:rgba(76,163,147,0.08); }
     .btn-outline-amber:active { transform:scale(0.97); }
-    .btn-primary-sm { display:inline-block; font-family:'Inter',sans-serif; font-size:0.8125rem; font-weight:600; letter-spacing:0.05em; color:#0A0C0B; background:var(--green); padding:0.5rem 1.25rem; border-radius:4px; text-decoration:none; border:none; cursor:pointer; transition:background 0.2s ease,transform 0.15s ease; }
+    .btn-primary-sm { display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; font-weight:600; letter-spacing:0.05em; color:var(--deep-water); background:var(--green); padding:0.5rem 1.25rem; border-radius:4px; text-decoration:none; border:none; cursor:pointer; transition:background 0.2s ease,transform 0.15s ease; }
     .btn-primary-sm:hover { background:var(--green-dim); }
 
     /* NAV */
     #main-nav { position:fixed; top:0; left:0; right:0; z-index:50; background:transparent; transition:background 0.3s ease,border-color 0.3s ease; border-bottom:1px solid transparent; }
-    #main-nav.scrolled { background:rgba(10,12,11,0.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--border); }
+    #main-nav.scrolled { background:rgba(255,255,255,0.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--border); }
     .nav-inner { max-width:1280px; margin:0 auto; padding:0 1.5rem; height:64px; display:flex; align-items:center; justify-content:space-between; }
-    .nav-link { font-family:'Inter',sans-serif; font-size:0.8125rem; font-weight:500; letter-spacing:0.07em; color:var(--muted); text-decoration:none; text-transform:uppercase; transition:color 0.2s ease; padding-bottom:2px; border-bottom:2px solid transparent; }
+    .nav-link { font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; font-weight:500; letter-spacing:0.07em; color:var(--muted); text-decoration:none; text-transform:uppercase; transition:color 0.2s ease; padding-bottom:2px; border-bottom:2px solid transparent; }
     .nav-link:hover { color:var(--text); }
-    .nav-link.nav-active { color:var(--green); border-bottom-color:var(--green); }
+    .nav-link.nav-active { color:var(--green-ink); border-bottom-color:var(--green); }
     .nav-links { display:flex; align-items:center; gap:1.75rem; }
     #nav-toggle { display:none; background:none; border:none; cursor:pointer; padding:0.5rem; }
-    #mobile-menu { display:none; flex-direction:column; gap:0; background:rgba(10,12,11,0.98); border-top:1px solid var(--border); padding:1rem 1.5rem 1.5rem; }
+    #mobile-menu { display:none; flex-direction:column; gap:0; background:rgba(255,255,255,0.98); border-top:1px solid var(--border); padding:1rem 1.5rem 1.5rem; }
     #mobile-menu.open { display:flex; }
     #mobile-menu .nav-link { padding:0.75rem 0; border-bottom:1px solid var(--border); font-size:0.9375rem; }
 
     /* NAV DROPDOWN */
     .nav-dropdown { position:relative; display:inline-flex; align-items:center; }
-    .nav-dropdown-menu { display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); background:rgba(10,12,11,0.98); border:1px solid var(--border-hi); border-radius:6px; padding:0.375rem; padding-top:0.625rem; min-width:150px; box-shadow:0 8px 32px rgba(0,0,0,0.5); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+    .nav-dropdown-menu { display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); background:rgba(255,255,255,0.98); border:1px solid var(--border-hi); border-radius:6px; padding:0.375rem; padding-top:0.625rem; min-width:150px; box-shadow:0 8px 32px rgba(11,42,69,0.15); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
     .nav-dropdown:hover .nav-dropdown-menu { display:flex; flex-direction:column; }
-    .nav-dropdown-item { font-family:'Inter',sans-serif; font-size:0.8125rem; font-weight:500; letter-spacing:0.07em; color:var(--muted); text-decoration:none; text-transform:uppercase; padding:0.5625rem 0.875rem; border-radius:4px; transition:background 0.15s ease,color 0.15s ease; white-space:nowrap; }
+    .nav-dropdown-item { font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; font-weight:500; letter-spacing:0.07em; color:var(--muted); text-decoration:none; text-transform:uppercase; padding:0.5625rem 0.875rem; border-radius:4px; transition:background 0.15s ease,color 0.15s ease; white-space:nowrap; }
     .nav-dropdown-item:hover { background:var(--surface-3); color:var(--text); }
-    .nav-dropdown-item.nav-active { color:var(--green); }
+    .nav-dropdown-item.nav-active { color:var(--green-ink); }
     .nav-caret { font-size:0.55em; color:var(--dim); margin-left:0.3em; transition:transform 0.2s ease; line-height:1; text-decoration:none; display:inline-block; }
     .nav-dropdown:hover .nav-caret { transform:rotate(180deg); }
 
     /* FOOTER */
-    .footer-heading { font-family:'Inter',sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--dim); margin-bottom:1.25rem; }
-    .footer-link { display:block; font-family:'Inter',sans-serif; font-size:0.875rem; color:var(--muted); text-decoration:none; margin-bottom:0.625rem; transition:color 0.2s ease; }
+    .footer-heading { font-family:'Inter', Arial, sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--dim); margin-bottom:1.25rem; }
+    .footer-link { display:block; font-family:'Inter', Arial, sans-serif; font-size:0.875rem; color:var(--muted); text-decoration:none; margin-bottom:0.625rem; transition:color 0.2s ease; }
     .footer-link:hover { color:var(--text); }
 
     /* STAT CARDS */
-    .stat-card { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:2.5rem 2rem; box-shadow:0 1px 2px rgba(0,0,0,0.4),0 4px 12px rgba(0,0,0,0.3),0 0 40px rgba(58,232,122,0.05); transition:transform 0.25s ease,box-shadow 0.25s ease; }
-    .stat-card:hover { transform:translateY(-3px); box-shadow:0 2px 4px rgba(0,0,0,0.4),0 8px 24px rgba(0,0,0,0.35),0 0 60px rgba(58,232,122,0.09); }
-    .stat-number { font-family:'JetBrains Mono',monospace; font-size:clamp(2.75rem,4.5vw,4rem); font-weight:400; color:var(--green); letter-spacing:-0.04em; line-height:1; margin-bottom:1rem; }
+    .stat-card { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:2.5rem 2rem; box-shadow:0 1px 2px rgba(11,42,69,0.12),0 4px 12px rgba(11,42,69,0.09),0 0 40px rgba(22,163,251,0.05); transition:transform 0.25s ease,box-shadow 0.25s ease; }
+    .stat-card:hover { transform:translateY(-3px); box-shadow:0 2px 4px rgba(11,42,69,0.12),0 8px 24px rgba(11,42,69,0.105),0 0 60px rgba(22,163,251,0.09); }
+    .stat-number { font-family:'JetBrains Mono',monospace; font-size:clamp(2.75rem,4.5vw,4rem); font-weight:400; color:var(--green-ink); letter-spacing:-0.04em; line-height:1; margin-bottom:1rem; }
 
     /* VISUAL PLACEHOLDER */
-    .visual-placeholder { border:1.5px dashed var(--border-hi); border-radius:8px; background:rgba(58,232,122,0.025); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.875rem; padding:4rem 2rem; }
+    .visual-placeholder { border:1.5px dashed var(--border-hi); border-radius:8px; background:rgba(22,163,251,0.025); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.875rem; padding:4rem 2rem; }
 
     /* COMPARISON TABLE */
     .compare-table { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; }
-    .compare-table th { font-family:'Inter',sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:1rem 1.25rem; text-align:center; }
-    .compare-table td { font-family:'Inter',sans-serif; font-size:0.9rem; padding:0.875rem 1.25rem; vertical-align:middle; border-bottom:1px solid var(--border); }
+    .compare-table th { font-family:'Inter', Arial, sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:1rem 1.25rem; text-align:center; }
+    .compare-table td { font-family:'Inter', Arial, sans-serif; font-size:0.9rem; padding:0.875rem 1.25rem; vertical-align:middle; border-bottom:1px solid var(--border); }
     .compare-table tr:last-child td { border-bottom:none; }
     .compare-table td:first-child { text-align:left; color:var(--muted); }
     .compare-table td:not(:first-child) { text-align:center; }
     .compare-table td svg { display:block; margin:0 auto; }
-    .compare-col-mle { background:rgba(58,232,122,0.05); border-left:2px solid rgba(58,232,122,0.25); border-right:2px solid rgba(58,232,122,0.25); }
-    .compare-col-mle-top { border-top:2px solid rgba(58,232,122,0.25); border-radius:6px 6px 0 0; }
-    .compare-col-mle-bot { border-bottom:2px solid rgba(58,232,122,0.25); border-radius:0 0 6px 6px; }
+    .compare-col-mle { background:rgba(22,163,251,0.05); border-left:2px solid rgba(22,163,251,0.25); border-right:2px solid rgba(22,163,251,0.25); }
+    .compare-col-mle-top { border-top:2px solid rgba(22,163,251,0.25); border-radius:6px 6px 0 0; }
+    .compare-col-mle-bot { border-bottom:2px solid rgba(22,163,251,0.25); border-radius:0 0 6px 6px; }
     .compare-table td.val { font-size: 0.85rem; line-height: 1.35; white-space: normal; }
     .compare-table td.val-con { color: var(--dim); font-weight: 400; }
-    .compare-table td.val-hi  { color: var(--green); font-weight: 600; }
+    .compare-table td.val-hi  { color: var(--green-ink); font-weight: 600; }
     .check-yes { display:inline-flex; align-items:center; justify-content:center; }
     .check-no { display:inline-flex; align-items:center; justify-content:center; }
     .check-partial { display:inline-flex; align-items:center; justify-content:center; }
@@ -115,11 +149,11 @@
     /* ── Page texture: radial gradients + subtle noise (review #133/#58) ── */
     body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
       background:
-        radial-gradient(ellipse 72% 55% at 12% 6%, rgba(58,232,122,0.06) 0%, transparent 55%),
-        radial-gradient(ellipse 62% 50% at 88% 94%, rgba(232,168,58,0.05) 0%, transparent 55%); }
+        radial-gradient(ellipse 72% 55% at 12% 6%, rgba(22,163,251,0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 62% 50% at 88% 94%, rgba(76,163,147,0.05) 0%, transparent 55%); }
     body::after { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:0.028;
       background-image:url("data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%221%22/%3E%3C/svg%3E"); background-size:220px 220px; }
-    section[style*="background:var(--bg)"], section[style*="background: var(--bg)"] { background:transparent !important; }
+    section:not(.on-dark)[style*="background:var(--bg)"], section:not(.on-dark)[style*="background: var(--bg)"] { background:transparent !important; }
   
     /* ── Ambient depth pass: hero blobs / glass photos / patterns / raised ── */
     @keyframes blobPulse {
@@ -127,14 +161,14 @@
       50%     { transform: scale(1.18) translate(-14px,12px); opacity:0.85; }
     }
     .hero-blobs { position:absolute; top:-120px; right:-100px; width:540px; height:540px; z-index:2; pointer-events:none;
-      background: radial-gradient(circle at 55% 45%, rgba(127,255,184,0.16) 0%, transparent 62%); }
+      background: radial-gradient(circle at 55% 45%, rgba(100,229,188,0.16) 0%, transparent 62%); }
     .hero-blobs::before, .hero-blobs::after { content:''; position:absolute; border-radius:50%; filter:blur(72px); will-change:transform,opacity; }
-    .hero-blobs::before { top:24px; right:110px; width:300px; height:300px; background:radial-gradient(circle, rgba(58,232,122,0.55) 0%, transparent 70%); animation:blobPulse 9s ease-in-out infinite; }
-    .hero-blobs::after  { top:150px; right:-30px; width:250px; height:250px; background:radial-gradient(circle, rgba(232,168,58,0.42) 0%, transparent 70%); animation:blobPulse 11.5s ease-in-out infinite 1.6s; }
+    .hero-blobs::before { top:24px; right:110px; width:300px; height:300px; background:radial-gradient(circle, rgba(22,163,251,0.55) 0%, transparent 70%); animation:blobPulse 9s ease-in-out infinite; }
+    .hero-blobs::after  { top:150px; right:-30px; width:250px; height:250px; background:radial-gradient(circle, rgba(76,163,147,0.42) 0%, transparent 70%); animation:blobPulse 11.5s ease-in-out infinite 1.6s; }
 
     .glass-photo { position:relative; background:rgba(255,255,255,0.045); backdrop-filter:blur(10px) saturate(120%); -webkit-backdrop-filter:blur(10px) saturate(120%);
       border:1px solid rgba(255,255,255,0.10); border-radius:14px; padding:10px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 24px rgba(0,0,0,0.45), 0 24px 60px rgba(0,0,0,0.35), 0 0 50px rgba(58,232,122,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 24px rgba(11,42,69,0.135), 0 24px 60px rgba(11,42,69,0.105), 0 0 50px rgba(22,163,251,0.06);
       transition:transform 0.3s ease, box-shadow 0.3s ease; }
     .glass-photo img { border-radius:8px; display:block; }
 
@@ -143,14 +177,15 @@
     .bg-dots::before, .bg-grid::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
       -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 80%);
               mask-image:radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 80%); }
-    .bg-dots::before { background-image:radial-gradient(rgba(240,244,241,0.05) 1px, transparent 1.6px); background-size:22px 22px; }
-    .bg-grid::before { background-image:linear-gradient(rgba(240,244,241,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(240,244,241,0.025) 1px, transparent 1px); background-size:44px 44px; }
+    .bg-dots::before { background-image:radial-gradient(rgba(11,42,69,0.05) 1px, transparent 1.6px); background-size:22px 22px; }
+    .bg-grid::before { background-image:linear-gradient(rgba(11,42,69,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(11,42,69,0.025) 1px, transparent 1px); background-size:44px 44px; }
 
-    .raised { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.45), 0 16px 36px rgba(0,0,0,0.5), 0 0 60px rgba(58,232,122,0.05) !important; }
-    .raised-amber { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.45), 0 16px 36px rgba(0,0,0,0.5), 0 0 60px rgba(232,168,58,0.05) !important; }
+    .raised { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(11,42,69,0.135), 0 16px 36px rgba(11,42,69,0.15), 0 0 60px rgba(22,163,251,0.05) !important; }
+    .raised-amber { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(11,42,69,0.135), 0 16px 36px rgba(11,42,69,0.15), 0 0 60px rgba(76,163,147,0.05) !important; }
     @media (prefers-reduced-motion: reduce) { .hero-blobs, .hero-blobs::before, .hero-blobs::after { animation:none !important; } }
   </style>
   <link rel="stylesheet" href="./mobile.css">
+  <link rel="stylesheet" href="./brand.css">
 </head>
 <body>
 
@@ -166,7 +201,7 @@
         <a href="./technology" class="nav-link" data-page="technology" style="display:flex;align-items:center;text-decoration:none;"><span class="nav-text">Technology</span><span class="nav-caret" style="text-decoration:none;">▾</span></a>
         <div class="nav-dropdown-menu">
           <a href="./technology" class="nav-dropdown-item">Technology Overview</a>
-          <a href="./mle" class="nav-dropdown-item" style="color:var(--green);">M.L.E.</a>
+          <a href="./mle" class="nav-dropdown-item" style="color:var(--green-ink);">M.L.E.</a>
           <a href="./dcm" class="nav-dropdown-item">D.C.M.</a>
         </div>
       </div>
@@ -187,17 +222,17 @@
     </div>
     <button id="nav-toggle" aria-label="Open menu" aria-expanded="false">
       <svg width="22" height="18" viewBox="0 0 22 18" fill="none">
-        <rect y="0" width="22" height="2" rx="1" fill="#F0F4F1"/>
-        <rect y="8" width="22" height="2" rx="1" fill="#F0F4F1"/>
-        <rect y="16" width="22" height="2" rx="1" fill="#F0F4F1"/>
+        <rect y="0" width="22" height="2" rx="1" fill="currentColor"/>
+        <rect y="8" width="22" height="2" rx="1" fill="currentColor"/>
+        <rect y="16" width="22" height="2" rx="1" fill="currentColor"/>
       </svg>
     </button>
   </div>
   <div id="mobile-menu" role="menu">
     <a href="./" class="nav-link" role="menuitem">Home</a>
     <a href="./technology" class="nav-link" role="menuitem">Technology</a>
-    <a href="./mle" class="nav-link nav-active" role="menuitem" style="padding-left:1.5rem;font-size:0.875rem;color:var(--green);">— M.L.E.</a>
-    <a href="./dcm" class="nav-link" role="menuitem" style="padding-left:1.5rem;font-size:0.875rem;color:#4A5E50;">— D.C.M.</a>
+    <a href="./mle" class="nav-link nav-active" role="menuitem" style="padding-left:1.5rem;font-size:0.875rem;color:var(--green-ink);">— M.L.E.</a>
+    <a href="./dcm" class="nav-link" role="menuitem" style="padding-left:1.5rem;font-size:0.875rem;color:var(--dim);">— D.C.M.</a>
     <a href="./applications" class="nav-link" role="menuitem">Applications</a>
     <a href="./team" class="nav-link" role="menuitem">About Us</a>
     <a href="./insights" class="nav-link" role="menuitem">Insights</a>
@@ -209,22 +244,22 @@
 <!-- ══════════════════════════════════════════
      HERO
 ══════════════════════════════════════════ -->
-<section style="min-height:58vh; display:flex; align-items:center; padding-top:120px; padding-bottom:80px;
+<section class="on-dark band-hero" style="min-height:58vh; display:flex; align-items:center; padding-top:120px; padding-bottom:80px;
   background:
-    radial-gradient(ellipse 70% 80% at 5% 50%, rgba(58,232,122,0.08) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 60% at 95% 20%, rgba(58,232,122,0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 80% at 5% 50%, rgba(22,163,251,0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 95% 20%, rgba(22,163,251,0.04) 0%, transparent 55%),
     var(--bg);">
   <div style="max-width:1280px; margin:0 auto; padding:0 1.5rem; width:100%;">
     <div style="display:flex; align-items:flex-start; gap:2rem; flex-wrap:wrap;">
       <div style="flex:1; min-width:280px;">
-        <div style="display:inline-flex; align-items:center; gap:0.625rem; background:rgba(58,232,122,0.08); border:1px solid rgba(58,232,122,0.2); border-radius:6px; padding:0.375rem 0.875rem; margin-bottom:1.5rem;">
-          <span style="font-family:'Space Grotesk',sans-serif; font-size:0.875rem; font-weight:700; color:var(--green); letter-spacing:0.1em;">M.L.E.</span>
-          <span style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--muted);">Membrane Lithium Extraction</span>
+        <div style="display:inline-flex; align-items:center; gap:0.625rem; background:rgba(22,163,251,0.08); border:1px solid rgba(22,163,251,0.2); border-radius:6px; padding:0.375rem 0.875rem; margin-bottom:1.5rem;">
+          <span style="font-family:'Saira', Arial, sans-serif; font-size:0.875rem; font-weight:600; color:var(--green-ink); letter-spacing:0.1em;">M.L.E.</span>
+          <span style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--muted);">Membrane Lithium Extraction</span>
         </div>
-        <h1 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2.25rem,5vw,4rem); font-weight:700; letter-spacing:-0.03em; line-height:1.08; color:var(--text); max-width:20ch; margin-bottom:1.5rem;">
+        <h1 style="font-family:'Saira', Arial, sans-serif; font-size:clamp(2.25rem,5vw,4rem); font-weight:600; letter-spacing:-0.03em; line-height:1.08; color:var(--text); max-width:20ch; margin-bottom:1.5rem;">
           Membrane Lithium Extraction.
         </h1>
-        <p style="font-family:'Inter',sans-serif; font-size:clamp(1rem,1.8vw,1.125rem); font-weight:300; color:var(--muted); max-width:56ch; line-height:1.75; margin-bottom:2.5rem;">
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:clamp(1rem,1.8vw,1.125rem); font-weight:300; color:var(--muted); max-width:56ch; line-height:1.75; margin-bottom:2.5rem;">
           Separate lithium from competing ions at any concentration, from 0.17 ppm seawater to 30,000 ppm refinery brine. Continuous operation. No evaporation. No batch chemistry.
         </p>
         <div style="display:flex; gap:1rem; flex-wrap:wrap;">
@@ -236,16 +271,16 @@
       <!-- Quick stats column -->
       <div style="display:flex; flex-direction:column; gap:1rem; min-width:200px; padding-top:0.5rem;">
         <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:1.25rem 1.5rem;">
-          <p style="font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--green); font-weight:400; line-height:1;">&gt;80%</p>
-          <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--muted); margin-top:0.375rem;">Li Recovery</p>
+          <p style="font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--green-ink); font-weight:400; line-height:1;">&gt;80%</p>
+          <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--muted); margin-top:0.375rem;">Li Recovery</p>
         </div>
         <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:1.25rem 1.5rem;">
-          <p style="font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--green); font-weight:400; line-height:1;">−39%</p>
-          <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--muted); margin-top:0.375rem;">OpEx per m³ feed</p>
+          <p style="font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--green-ink); font-weight:400; line-height:1;">−39%</p>
+          <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--muted); margin-top:0.375rem;">OpEx per m³ feed</p>
         </div>
         <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:1.25rem 1.5rem;">
-          <p style="font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--green); font-weight:400; line-height:1;">−95%</p>
-          <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--muted); margin-top:0.375rem;">Chemical Usage</p>
+          <p style="font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--green-ink); font-weight:400; line-height:1;">−95%</p>
+          <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--muted); margin-top:0.375rem;">Chemical Usage</p>
         </div>
       </div>
     </div>
@@ -265,24 +300,24 @@
 
       <div class="stat-card" style="border-left:3px solid var(--green);">
         <div class="stat-number"><span data-counter data-target="80">80</span><span style="font-size:0.55em;">%+</span></div>
-        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:600; color:var(--text); margin-bottom:0.625rem;">Higher recovery on the same feed</h3>
-        <p style="font-family:'Inter',sans-serif; font-size:0.875rem; color:var(--muted); line-height:1.7;">Membrane Lithium Extraction (M.L.E.) captures the Li that conventional evaporation and purification methods leave behind, lifting recovery from typical 25–50% baselines to over 80%, generating more product for the same asset.</p>
+        <h3 style="font-family:'Saira', Arial, sans-serif; font-size:1rem; font-weight:600; color:var(--text); margin-bottom:0.625rem;">Higher recovery on the same feed</h3>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.875rem; color:var(--muted); line-height:1.7;">Membrane Lithium Extraction (M.L.E.) captures the Li that conventional evaporation and purification methods leave behind, lifting recovery from typical 25–50% baselines to over 80%, generating more product for the same asset.</p>
       </div>
 
       <div class="stat-card" style="border-left:3px solid var(--green);">
         <div class="stat-number">−<span data-counter data-target="39">39</span><span style="font-size:0.55em;">%</span></div>
-        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:600; color:var(--text); margin-bottom:0.625rem;">Simple processing, lower OpEx</h3>
-        <p style="font-family:'Inter',sans-serif; font-size:0.875rem; color:var(--muted); line-height:1.7;">Continuous, RO-style cascade replaces multi-step purification trains, reducing reagent use, footprint, and labour. Modular skids can be deployed rapidly, allowing flexible ramp-up for dynamic conditions.</p>
+        <h3 style="font-family:'Saira', Arial, sans-serif; font-size:1rem; font-weight:600; color:var(--text); margin-bottom:0.625rem;">Simple processing, lower OpEx</h3>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.875rem; color:var(--muted); line-height:1.7;">Continuous, RO-style cascade replaces multi-step purification trains, reducing reagent use, footprint, and labour. Modular skids can be deployed rapidly, allowing flexible ramp-up for dynamic conditions.</p>
       </div>
 
       <div class="stat-card" style="border-left:3px solid var(--green);">
         <div class="stat-number">−<span data-counter data-target="95">95</span><span style="font-size:0.55em;">%</span></div>
-        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:600; color:var(--text); margin-bottom:0.625rem;">Clean, sustainable operations</h3>
-        <p style="font-family:'Inter',sans-serif; font-size:0.875rem; color:var(--muted); line-height:1.7;">By employing GREEN-Li's patent-pending Li-selective membrane, M.L.E. purifies brines without the precipitants of conventional processing, the acidic eluants of conventional Direct Lithium Extraction (D.L.E.), or any associated transport costs.</p>
+        <h3 style="font-family:'Saira', Arial, sans-serif; font-size:1rem; font-weight:600; color:var(--text); margin-bottom:0.625rem;">Clean, sustainable operations</h3>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.875rem; color:var(--muted); line-height:1.7;">By employing GREEN-Li's patent-pending Li-selective membrane, M.L.E. purifies brines without the precipitants of conventional processing, the acidic eluants of conventional Direct Lithium Extraction (D.L.E.), or any associated transport costs.</p>
       </div>
 
     </div>
-    <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim); line-height:1.6; max-width:72ch; margin-top:2rem;">
+    <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); line-height:1.6; max-width:72ch; margin-top:2rem;">
       Figures based on internal modelling and bench-scale validation against salar brine processing baselines.
     </p>
   </div>
@@ -297,7 +332,7 @@
     <div>
       <span class="eyebrow">Feed Flexibility</span>
       <h2 class="section-heading" style="margin-bottom:1.25rem;">Agnostic to the aqueous source of Li.</h2>
-      <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; margin-bottom:2.5rem;">
+      <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; margin-bottom:2.5rem;">
         When combined with the right pre-treatment, M.L.E. operates across the full salinity spectrum, from ultra-dilute seawater to concentrated refinery wastewater. The same modular hardware, every feed.
       </p>
       <a href="./applications" class="btn-outline">See All Applications</a>
@@ -306,36 +341,36 @@
       <!-- Source rows -->
       <div style="background:var(--surface-2); border:1px solid var(--border-hi); border-radius:8px; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
         <div style="display:flex; align-items:center; gap:0.875rem;">
-          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(58,232,122,0.5);"></div>
-          <span style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Refinery Wastewater</span>
+          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(22,163,251,0.5);"></div>
+          <span style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Refinery Wastewater</span>
         </div>
         <span style="font-family:'JetBrains Mono',monospace; font-size:0.8125rem; color:var(--muted);">&gt;10,000 ppm</span>
       </div>
       <div style="background:var(--surface-2); border:1px solid var(--border-hi); border-radius:8px; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
         <div style="display:flex; align-items:center; gap:0.875rem;">
-          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(58,232,122,0.5);"></div>
-          <span style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Salar Brine</span>
+          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(22,163,251,0.5);"></div>
+          <span style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Salar Brine</span>
         </div>
         <span style="font-family:'JetBrains Mono',monospace; font-size:0.8125rem; color:var(--muted);">~2,000 ppm</span>
       </div>
       <div style="background:var(--surface-2); border:1px solid var(--border-hi); border-radius:8px; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
         <div style="display:flex; align-items:center; gap:0.875rem;">
-          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(58,232,122,0.5);"></div>
-          <span style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Geothermal &amp; Oilfield Brine</span>
+          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(22,163,251,0.5);"></div>
+          <span style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Geothermal &amp; Oilfield Brine</span>
         </div>
         <span style="font-family:'JetBrains Mono',monospace; font-size:0.8125rem; color:var(--muted);">100–500 ppm</span>
       </div>
       <div style="background:var(--surface-2); border:1px solid var(--border-hi); border-radius:8px; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
         <div style="display:flex; align-items:center; gap:0.875rem;">
-          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(58,232,122,0.5);"></div>
-          <span style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Groundwater</span>
+          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(22,163,251,0.5);"></div>
+          <span style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Groundwater</span>
         </div>
         <span style="font-family:'JetBrains Mono',monospace; font-size:0.8125rem; color:var(--muted);">5–50 ppm</span>
       </div>
       <div style="background:var(--surface-2); border:1px solid var(--border-hi); border-radius:8px; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
         <div style="display:flex; align-items:center; gap:0.875rem;">
-          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(58,232,122,0.5);"></div>
-          <span style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Seawater</span>
+          <div style="width:8px; height:8px; background:var(--green); border-radius:50%; flex-shrink:0; box-shadow:0 0 8px rgba(22,163,251,0.5);"></div>
+          <span style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text);">Seawater</span>
         </div>
         <span style="font-family:'JetBrains Mono',monospace; font-size:0.8125rem; color:var(--muted);">~0.17 ppm</span>
       </div>
@@ -351,10 +386,10 @@
   <div style="max-width:1280px; margin:0 auto;">
     <span class="eyebrow">How It Works</span>
     <h2 class="section-heading" style="margin-bottom:1rem;">A continuous separation platform.</h2>
-    <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:64ch; margin-bottom:1.5rem;">
+    <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:64ch; margin-bottom:1.5rem;">
       M.L.E. operates as a continuous flow process. Feed water enters the system, passes through stacked membrane modules, and exits with lithium concentrated on the permeate side. Competing ions (sodium, magnesium, calcium, boron) are rejected.
     </p>
-    <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:64ch; margin-bottom:3rem;">
+    <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:64ch; margin-bottom:3rem;">
       The membrane is developed at Tel Aviv University and manufactures through established desalination supply chains, which means scale-up does not depend on a new factory. Separate lithium from competing ions at any concentration, from 0.17 ppm seawater to 30,000 ppm refinery brine.
     </p>
 
@@ -371,24 +406,24 @@
   <div style="max-width:1280px; margin:0 auto;">
     <span class="eyebrow">The Throughput Advantage</span>
     <h2 class="section-heading" style="margin-bottom:1.5rem;">Throughput-bound, not concentration-bound.</h2>
-    <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:68ch; margin-bottom:1.5rem;">
+    <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:68ch; margin-bottom:1.5rem;">
       Conventional D.L.E. works on a narrow band of feed conditions. Concentration above roughly 200 ppm. Temperatures below 40 degrees Celsius. Stable chemistry. Anything outside that band fails or operates at uneconomic recovery.
     </p>
-    <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:68ch; margin-bottom:2rem;">
+    <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:68ch; margin-bottom:2rem;">
       M.L.E. is different. It is bound by throughput, not by concentration. That has three consequences:
     </p>
     <div style="display:flex; flex-direction:column; gap:1rem; max-width:68ch; margin-bottom:2rem;">
       <div style="display:flex; gap:1rem; align-items:flex-start;">
         <div style="width:6px; height:6px; background:var(--green); border-radius:50%; flex-shrink:0; margin-top:0.5rem;"></div>
-        <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75;">Low-concentration assets become viable. Groundwater at 20 ppm produces meaningful lithium output when flow is high enough.</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75;">Low-concentration assets become viable. Groundwater at 20 ppm produces meaningful lithium output when flow is high enough.</p>
       </div>
       <div style="display:flex; gap:1rem; align-items:flex-start;">
         <div style="width:6px; height:6px; background:var(--green); border-radius:50%; flex-shrink:0; margin-top:0.5rem;"></div>
-        <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75;">High-temperature streams become viable. M.L.E. operates up to 70 to 80 degrees Celsius, which is the only way to handle geothermal return water at 60 degrees Celsius.</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75;">High-temperature streams become viable. M.L.E. operates up to 70 to 80 degrees Celsius, which is the only way to handle geothermal return water at 60 degrees Celsius.</p>
       </div>
       <div style="display:flex; gap:1rem; align-items:flex-start;">
         <div style="width:6px; height:6px; background:var(--green); border-radius:50%; flex-shrink:0; margin-top:0.5rem;"></div>
-        <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75;">High-volume assets gain capacity. By recovering over 80 percent of available lithium, versus the 25 to 50 percent typical of evaporation, and running continuously rather than through an 18-month cycle, the same brine resource yields meaningfully more lithium per year.</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75;">High-volume assets gain capacity. By recovering over 80 percent of available lithium, versus the 25 to 50 percent typical of evaporation, and running continuously rather than through an 18-month cycle, the same brine resource yields meaningfully more lithium per year.</p>
       </div>
     </div>
 
@@ -403,18 +438,18 @@
   <div style="max-width:1280px; margin:0 auto;">
     <span class="eyebrow">Competitive Comparison</span>
     <h2 class="section-heading" style="margin-bottom:1rem;">M.L.E. vs. other D.L.E. methods.</h2>
-    <p style="font-family:'Inter',sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:64ch; margin-bottom:3.5rem;">
+    <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:64ch; margin-bottom:3.5rem;">
       Most D.L.E. methods rely on ion-exchange resins, which run in batch cycles and depend on chemical regenerants. M.L.E. replaces that approach with a continuous membrane platform that outperforms across the criteria that matter for commercial deployment.
     </p>
 
-    <div class="raised" style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.3);">
+    <div class="raised" style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(11,42,69,0.09);">
       <div style="overflow-x:auto;">
       <table class="compare-table" style="min-width:520px;">
         <thead>
           <tr style="background:var(--surface-3); border-bottom:1px solid var(--border-hi);">
             <th style="text-align:left; color:var(--dim); padding:1.25rem 1.5rem; width:34%;">Criterion</th>
             <th style="color:var(--dim); padding:1.25rem 1rem; width:33%;">Ion Exchange<br><span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:0.75rem; color:var(--muted);">(conventional D.L.E.)</span></th>
-            <th class="compare-col-mle compare-col-mle-top" style="color:var(--green); padding:1.25rem 1rem; width:33%;">M.L.E.<br><span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:0.75rem; color:var(--green); opacity:0.8;">(GREEN-Li)</span></th>
+            <th class="compare-col-mle compare-col-mle-top" style="color:var(--green-ink); padding:1.25rem 1rem; width:33%;">M.L.E.<br><span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:0.75rem; color:var(--green-ink); opacity:0.8;">(GREEN-Li)</span></th>
           </tr>
         </thead>
         <tbody>
@@ -462,7 +497,7 @@
       </table>
       </div>
     </div>
-    <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim); margin-top:1rem; line-height:1.6;">COTS = Commercial-Off-The-Shelf.</p>
+    <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); margin-top:1rem; line-height:1.6;">COTS = Commercial-Off-The-Shelf.</p>
   </div>
 </section>
 
@@ -481,21 +516,21 @@
 
       <!-- Q3 2026 -->
       <div style="position:relative; z-index:1; text-align:center;">
-        <div style="width:36px; height:36px; background:var(--surface-2); border:2px solid var(--green); border-radius:50%; margin:0 auto 1.25rem; display:flex; align-items:center; justify-content:center; box-shadow:0 0 16px rgba(58,232,122,0.3);">
+        <div style="width:36px; height:36px; background:var(--surface-2); border:2px solid var(--green); border-radius:50%; margin:0 auto 1.25rem; display:flex; align-items:center; justify-content:center; box-shadow:0 0 16px rgba(22,163,251,0.3);">
           <div style="width:10px; height:10px; background:var(--green); border-radius:50%;"></div>
         </div>
-        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:700; color:var(--text); margin-bottom:0.375rem;">Q3 2026</p>
-        <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--green); font-weight:600; margin-bottom:0.375rem;">Trial Manufacture</p>
+        <p style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text); margin-bottom:0.375rem;">Q3 2026</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--green-ink); font-weight:600; margin-bottom:0.375rem;">Trial Manufacture</p>
         <p style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--dim);">TRL 4 → 6</p>
       </div>
 
       <!-- Q4 2026 -->
       <div style="position:relative; z-index:1; text-align:center;">
-        <div style="width:36px; height:36px; background:var(--surface-2); border:2px solid var(--green-dim); border-radius:50%; margin:0 auto 1.25rem; display:flex; align-items:center; justify-content:center; box-shadow:0 0 12px rgba(58,232,122,0.2);">
+        <div style="width:36px; height:36px; background:var(--surface-2); border:2px solid var(--green-dim); border-radius:50%; margin:0 auto 1.25rem; display:flex; align-items:center; justify-content:center; box-shadow:0 0 12px rgba(22,163,251,0.2);">
           <div style="width:10px; height:10px; background:var(--green-dim); border-radius:50%;"></div>
         </div>
-        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:700; color:var(--text); margin-bottom:0.375rem;">Q4 2026</p>
-        <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--muted); font-weight:600; margin-bottom:0.375rem;">Test Pilot Deployment</p>
+        <p style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--text); margin-bottom:0.375rem;">Q4 2026</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--muted); font-weight:600; margin-bottom:0.375rem;">Test Pilot Deployment</p>
         <p style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--dim);">TRL 6 → 8</p>
       </div>
 
@@ -504,8 +539,8 @@
         <div style="width:36px; height:36px; background:var(--surface-2); border:2px solid var(--border-hi); border-radius:50%; margin:0 auto 1.25rem; display:flex; align-items:center; justify-content:center;">
           <div style="width:10px; height:10px; background:var(--dim); border-radius:50%;"></div>
         </div>
-        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:700; color:var(--muted); margin-bottom:0.375rem;">Q2 2027</p>
-        <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim); font-weight:600; margin-bottom:0.375rem;">Commercial Pilot Deployment</p>
+        <p style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--muted); margin-bottom:0.375rem;">Q2 2027</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); font-weight:600; margin-bottom:0.375rem;">Commercial Pilot Deployment</p>
         <p style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--dim);">TRL 8 → 9</p>
       </div>
 
@@ -514,8 +549,8 @@
         <div style="width:36px; height:36px; background:var(--surface-2); border:2px solid var(--border-hi); border-radius:50%; margin:0 auto 1.25rem; display:flex; align-items:center; justify-content:center;">
           <div style="width:10px; height:10px; background:var(--dim); border-radius:50%;"></div>
         </div>
-        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.9375rem; font-weight:700; color:var(--muted); margin-bottom:0.375rem;">Q4 2027</p>
-        <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim); font-weight:600; margin-bottom:0.375rem;">Commercial Scale-Up</p>
+        <p style="font-family:'Saira', Arial, sans-serif; font-size:0.9375rem; font-weight:600; color:var(--muted); margin-bottom:0.375rem;">Q4 2027</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); font-weight:600; margin-bottom:0.375rem;">Commercial Scale-Up</p>
         <p style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--dim);">TRL 9</p>
       </div>
     </div>
@@ -527,14 +562,14 @@
 <!-- ══════════════════════════════════════════
      CTA
 ══════════════════════════════════════════ -->
-<section style="padding:10rem 1.5rem; text-align:center;
-  background: radial-gradient(ellipse 80% 55% at 50% 110%, rgba(58,232,122,0.08) 0%, transparent 65%), var(--bg);">
+<section class="on-dark band-cta" style="padding:10rem 1.5rem; text-align:center;
+  background: radial-gradient(ellipse 80% 55% at 50% 110%, rgba(22,163,251,0.08) 0%, transparent 65%), var(--bg);">
   <div style="max-width:580px; margin:0 auto;">
     <span class="eyebrow" style="display:block; width:fit-content; margin-left:auto; margin-right:auto; text-align:center;">M.L.E. Pilot</span>
-    <h2 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(1.875rem,4vw,2.875rem); font-weight:700; letter-spacing:-0.03em; color:var(--text); margin-bottom:1.25rem; line-height:1.1;">
+    <h2 style="font-family:'Saira', Arial, sans-serif; font-size:clamp(1.875rem,4vw,2.875rem); font-weight:600; letter-spacing:-0.03em; color:var(--text); margin-bottom:1.25rem; line-height:1.1;">
       Curious how M.L.E. performs on your feed?
     </h2>
-    <p style="font-family:'Inter',sans-serif; color:var(--muted); font-size:1.0625rem; line-height:1.75; margin-bottom:2.75rem;">
+    <p style="font-family:'Inter', Arial, sans-serif; color:var(--muted); font-size:1.0625rem; line-height:1.75; margin-bottom:2.75rem;">
       Share your water chemistry. We model expected recovery and capacity before any lab work.
     </p>
     <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
@@ -546,22 +581,22 @@
 
 
 <!-- FOOTER -->
-<footer style="background:var(--bg); border-top:1px solid var(--border);">
+<footer class="on-dark" style="background:var(--bg); border-top:1px solid var(--border);">
   <div style="max-width:1280px; margin:0 auto; padding:5rem 1.5rem 3rem;">
 
     <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:2.5rem; margin-bottom:3rem;">
-      <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:600; color:var(--text); letter-spacing:-0.02em; margin-bottom:0.625rem;">Stay current on lithium and battery manufacturing.</h3>
-      <p style="font-family:'Inter',sans-serif; font-size:0.9375rem; color:var(--muted); line-height:1.65; max-width:52ch; margin-bottom:1.5rem;">Sign up for our newsletter to get regular updates on the current goings-on in the lithium and battery manufacturing industries, and on GREEN-Li. Unsubscribe any time.</p>
+      <h3 style="font-family:'Saira', Arial, sans-serif; font-size:1.25rem; font-weight:600; color:var(--text); letter-spacing:-0.02em; margin-bottom:0.625rem;">Stay current on lithium and battery manufacturing.</h3>
+      <p style="font-family:'Inter', Arial, sans-serif; font-size:0.9375rem; color:var(--muted); line-height:1.65; max-width:52ch; margin-bottom:1.5rem;">Sign up for our newsletter to get regular updates on the current goings-on in the lithium and battery manufacturing industries, and on GREEN-Li. Unsubscribe any time.</p>
       <div id="footer-nl-wrap" style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-        <input type="email" id="footer-nl-email" placeholder="Email address" style="flex:1; min-width:200px; background:var(--bg); border:1px solid var(--border-hi); border-radius:4px; color:var(--text); font-family:'Inter',sans-serif; font-size:0.9375rem; padding:0.6875rem 1rem; outline:none; transition:border-color 0.2s ease; appearance:none;">
-        <button onclick="(function(){var e=document.getElementById('footer-nl-email');if(!e.value.trim()){e.style.borderColor='#E84A3A';return;}document.getElementById('footer-nl-wrap').innerHTML='<p style=\'font-family:Inter,sans-serif;font-size:0.9375rem;color:var(--green);font-weight:500;\'>Subscribed.</p>';})()" class="btn-primary-sm" style="flex-shrink:0;">Subscribe</button>
+        <input type="email" id="footer-nl-email" placeholder="Email address" style="flex:1; min-width:200px; background:var(--bg); border:1px solid var(--border-hi); border-radius:4px; color:var(--text); font-family:'Inter', Arial, sans-serif; font-size:0.9375rem; padding:0.6875rem 1rem; outline:none; transition:border-color 0.2s ease; appearance:none;">
+        <button onclick="(function(){var e=document.getElementById('footer-nl-email');if(!e.value.trim()){e.style.borderColor='#D64545';return;}document.getElementById('footer-nl-wrap').innerHTML='<p style=\'font-family:Inter,sans-serif;font-size:0.9375rem;color:var(--green-ink);font-weight:500;\'>Subscribed.</p>';})()" class="btn-primary-sm" style="flex-shrink:0;">Subscribe</button>
       </div>
     </div>
 
     <div class="footer-grid" style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:4rem;">
       <div>
         <img src="./logo-transparent.png" alt="GREEN-Li" style="height:38px; filter:invert(1); display:block; margin-bottom:1.25rem;">
-        <p style="font-family:'Inter',sans-serif; font-size:0.875rem; color:var(--dim); line-height:1.75; max-width:260px;">we extract lithium, efficiently, affordably, and GREEN-Li</p>
+        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.875rem; color:var(--dim); line-height:1.75; max-width:260px;">we extract lithium, efficiently, affordably, and GREEN-Li</p>
       </div>
       <div>
         <p class="footer-heading">Company</p>
@@ -572,7 +607,7 @@
       <div>
         <p class="footer-heading">Technology</p>
         <a href="./technology" class="footer-link">Overview</a>
-        <a href="./mle" class="footer-link" style="color:var(--green);">M.L.E.</a>
+        <a href="./mle" class="footer-link" style="color:var(--green-ink);">M.L.E.</a>
         <a href="./dcm" class="footer-link">D.C.M.</a>
       </div>
       <div>
@@ -582,12 +617,12 @@
         <a href="./app-geothermal" class="footer-link">Geothermal</a>
         <a href="./app-groundwater" class="footer-link">Groundwater</a>
         <a href="./app-produced-water" class="footer-link">Produced Water</a>
-        <a href="./contact-simulation" class="footer-link" style="color:var(--green);">Request a Simulation</a>
+        <a href="./contact-simulation" class="footer-link" style="color:var(--green-ink);">Request a Simulation</a>
       </div>
     </div>
     <div style="border-top:1px solid var(--border); padding-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-      <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim);">&copy; 2026 GREEN-Li. All rights reserved.</p>
-      <a href="mailto:daniel@green.li" style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim); text-decoration:none;">daniel@green.li</a>
+      <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim);">&copy; 2026 GREEN-Li. All rights reserved.</p>
+      <a href="mailto:daniel@green.li" style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); text-decoration:none;">daniel@green.li</a>
     </div>
   </div>
 </footer>

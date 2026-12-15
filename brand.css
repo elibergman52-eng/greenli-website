@@ -1,0 +1,132 @@
+/* GREEN-Li brand layer (brand book v1.0, December 2026).
+   Loaded on every page (EN + ES) after mobile.css. Page :root blocks hold the
+   tokens; this file holds the shared rules that apply them: dark bands, type,
+   buttons, logo, nav and technology figures. */
+
+/* ── Dark bands (hero, closing CTA, footer): Deep Water with white text.
+   Redefining the tokens here flips every inline var() inside the band. ── */
+.on-dark {
+  --bg: #0B2A45;
+  --surface: #0E3352;
+  --surface-2: rgba(255,255,255,0.06);
+  --surface-3: rgba(255,255,255,0.10);
+  --border: rgba(255,255,255,0.14);
+  --border-hi: rgba(255,255,255,0.24);
+  --text: #FFFFFF;
+  --muted: #B7C8D6;
+  --dim: #8FA6BA;
+  --green-ink: #64E5BC;
+  --amber-ink: #A7DBC3;
+  color: var(--text);
+  background-color: #0B2A45;
+}
+/* Light surfaces nested inside a dark scope (nav dropdown, mobile menu). */
+.nav-dropdown-menu, #mobile-menu {
+  --bg: #FFFFFF; --surface: #EEF7FB; --surface-2: #E4F0F6; --surface-3: #D8E8F0;
+  --border: #D6E4EC; --border-hi: #BCD2DE;
+  --text: #0B2A45; --muted: #4A6075; --dim: #5F7285;
+  --green-ink: #0062CC; --amber-ink: #2A7A6B;
+}
+
+body { color: var(--text); font-family: 'Inter', Arial, sans-serif; }
+:focus-visible { outline: 2px solid var(--deep-blue) !important; outline-offset: 3px; }
+
+/* ── Type scale (web): H1 56/60, H2 36/42, H3 22/28, body 17/27, label 13/16 ── */
+h1, h2, h3, .section-heading { font-family: 'Saira', Arial, sans-serif !important; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 4.6vw, 3.5rem) !important; line-height: 1.07 !important; font-weight: 500 !important; letter-spacing: -0.015em !important; }
+h2, .section-heading { font-size: clamp(1.75rem, 3.2vw, 2.25rem) !important; line-height: 1.17 !important; font-weight: 500 !important; letter-spacing: -0.01em !important; }
+h3 { line-height: 1.27; font-weight: 600 !important; letter-spacing: -0.005em !important; }
+.stat-title { font-size: 1.375rem; line-height: 1.27; }
+
+.eyebrow, .gl-site-eyebrow {
+  font-family: 'Inter', Arial, sans-serif !important;
+  font-size: 0.8125rem !important; line-height: 1.23; font-weight: 600 !important;
+  letter-spacing: 0.12em !important; text-transform: uppercase;
+  background: none !important; -webkit-text-fill-color: currentColor !important;
+  color: var(--green-ink) !important;
+}
+.eyebrow--amber { color: var(--amber-ink) !important; }
+
+/* ── Buttons ── */
+.btn-primary, .btn-primary-sm, .btn-amber {
+  background: var(--brand-gradient) !important;
+  color: var(--deep-water) !important;
+  border: none !important;
+  box-shadow: 0 1px 2px rgba(11,42,69,0.12), 0 6px 18px rgba(0,123,255,0.16);
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease, opacity 0.2s ease !important;
+}
+.btn-primary:hover, .btn-primary-sm:hover, .btn-amber:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(11,42,69,0.14), 0 10px 26px rgba(0,123,255,0.24);
+}
+.btn-primary:active, .btn-primary-sm:active, .btn-amber:active { transform: scale(0.97); }
+.btn-secondary {
+  background: #FFFFFF !important; color: var(--deep-water) !important;
+  border: 1px solid var(--border-hi) !important;
+}
+.btn-secondary:hover { border-color: var(--deep-blue) !important; }
+.on-dark .btn-secondary { border-color: #FFFFFF !important; }
+.btn-outline, .btn-outline-amber { color: var(--green-ink) !important; border-color: var(--green) !important; }
+.btn-outline-amber { color: var(--amber-ink) !important; border-color: var(--amber) !important; }
+.btn-outline:hover { background: rgba(22,163,251,0.08) !important; }
+.btn-outline-amber:hover { background: rgba(76,163,147,0.08) !important; }
+
+/* ── Nav ── */
+.nav-inner { height: 72px !important; }
+#main-nav.scrolled { background: rgba(255,255,255,0.97) !important; border-bottom-color: var(--border) !important; box-shadow: 0 1px 0 rgba(11,42,69,0.04), 0 6px 20px rgba(11,42,69,0.06); }
+#main-nav:not(.scrolled) .nav-inner {
+  --text: #FFFFFF; --muted: #D3E0EA; --dim: #A9BDCD;
+  --green-ink: #64E5BC; --surface-3: rgba(255,255,255,0.10); --border-hi: rgba(255,255,255,0.24);
+}
+#main-nav .nav-link.nav-active { color: var(--green-ink); border-bottom-color: currentColor; }
+#nav-toggle { color: var(--text); }
+#main-nav:not(.scrolled) #nav-toggle { color: #FFFFFF; }
+.nav-dropdown-menu { background: #FFFFFF !important; box-shadow: 0 2px 6px rgba(11,42,69,0.08), 0 16px 40px rgba(11,42,69,0.14) !important; }
+.nav-dropdown-item:hover { background: var(--surface) !important; }
+#mobile-menu { background: #FFFFFF !important; box-shadow: 0 16px 40px rgba(11,42,69,0.14); }
+
+/* ── Logo (brand book p.2-4: 120px digital minimum, clear space = letter height X) ── */
+.site-logo-link { display: inline-flex; align-items: center; padding: 6px 0; flex-shrink: 0; }
+.site-logo { display: block; width: 160px; height: auto; }
+.logo-on-light { display: none; }
+#main-nav.scrolled .logo-on-dark { display: none; }
+#main-nav.scrolled .logo-on-light { display: block; }
+.footer-logo { display: block; width: 180px; height: auto; margin: 0 0 1.25rem; }
+.footer-tagline { font-family: 'Inter', Arial, sans-serif; font-size: 0.9375rem; color: var(--muted); line-height: 1.6; max-width: 260px; }
+@media (max-width: 359px) { .site-logo { width: 130px; } }
+
+/* ── Footer ── */
+footer.on-dark { border-top: none !important; }
+footer.on-dark input::placeholder { color: #8FA6BA; }
+
+/* ── Technology figures (diagrams from the December deck, white backgrounds) ── */
+.tech-figure {
+  max-width: 1100px; margin: 2.5rem auto; background: #FFFFFF;
+  border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+  box-shadow: 0 1px 2px rgba(11,42,69,0.05), 0 10px 30px rgba(11,42,69,0.07);
+}
+.tech-figure > a { display: block; border-radius: 8px; }
+.tech-figure picture, .tech-figure img { display: block; width: 100%; height: auto; }
+.tech-figure figcaption {
+  font-family: 'Inter', Arial, sans-serif; font-size: 0.875rem; line-height: 1.55;
+  color: var(--muted); margin-top: 1rem; text-align: center;
+}
+.tech-figure .tech-hint { display: none; }
+@media (max-width: 767px) {
+  .tech-figure { padding: 14px; }
+  .tech-figure > a { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tech-figure img { min-width: 720px; }
+  .tech-figure .tech-hint {
+    display: block; font-family: 'Inter', Arial, sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim);
+    text-align: center; margin-top: 0.625rem;
+  }
+}
+
+/* ── Roadmap: completed milestones ── */
+.milestone-done .milestone-dot { background: var(--deep-blue) !important; border-color: var(--deep-blue) !important; }
+.milestone-done .milestone-status { color: var(--dim) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-primary-sm, .btn-amber { transition: none !important; }
+}

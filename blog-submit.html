@@ -10,30 +10,65 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0A0C0B; --surface: #0F1210; --surface-2: #141814; --surface-3: #1C2219;
-      --border: #1F2820; --border-hi: #2A3828;
-      --green: #3AE87A; --green-dim: #28C45C; --green-light: #7FFFB8;
-      --text: #F0F4F1; --muted: #8A9E8F; --dim: #4A5E50; --error: #E84A3A;
+      /* brand book v1.0 */
+      --lithium-blue: #16A3FB;   /* primary */
+      --aqua-mint:    #64E5BC;   /* primary */
+      --deep-water:   #0B2A45;
+      --deep-blue:    #007BFF;
+      --fresh-green:  #5FF093;
+      --mist:         #EEF7FB;
+      --brand-gradient: linear-gradient(135deg, #5FF093 0%, #1EB4F0 50%, #007BFF 100%);
+
+      /* surfaces and text */
+      --bg: #FFFFFF;
+      --surface: var(--mist);
+      --surface-2: #FFFFFF;      /* cards: white on Mist (brief value #E4F0F6 read as grey) */
+      --surface-3: #D8E8F0;
+      --border: #D6E4EC;
+      --border-hi: #BCD2DE;
+      --text: var(--deep-water);
+      --muted: #4A6075;
+      --dim: #5F7285;            /* darkened from #7A8C9C: 4.96:1 on white */
+      --on-dark: #FFFFFF;
+      --on-dark-muted: #B7C8D6;
+
+      /* technology accents (from the deck diagrams; M.L.E. / D.C.M. labels and chips only) */
+      --mle: #40ABB8;  --mle-soft: #9FD4DB;
+      --dcm: #4CA393;  --dcm-soft: #A7DBC3;
+
+      /* accessible text shades of the accents (brand blues fail 4.5:1 as small text on white) */
+      --green-ink: #0062CC;      /* Deep Blue, darkened: 5.80:1 on white */
+      --amber-ink: #2A7A6B;      /* D.C.M., darkened: 5.13:1 on white */
+
+      /* legacy names remapped so existing rules keep working */
+      --green: var(--lithium-blue);
+      --green-dim: var(--deep-blue);
+      --green-light: var(--aqua-mint);
+      --amber: var(--dcm);
+      --amber-dim: #3E8F80;
+      --amber-muted: rgba(76,163,147,0.12);
+      --blue-muted: rgba(22,163,251,0.10);
+      --error: #D64545;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); overflow-x: hidden; min-height: 100vh; }
+    body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); overflow-x: hidden; min-height: 100vh; }
     :focus-visible { outline: 2px solid var(--green-light); outline-offset: 3px; }
 
-    .eyebrow { font-family:'Inter',sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:linear-gradient(90deg,var(--green),var(--amber)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; margin-bottom:0.875rem; display:inline-block; }
+    .eyebrow { font-family:'Inter', Arial, sans-serif; font-size:0.6875rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:linear-gradient(90deg,var(--green),var(--amber)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; margin-bottom:0.875rem; display:inline-block; }
 
-    .btn-primary { display:inline-block; font-family:'Inter',sans-serif; font-size:0.9375rem; font-weight:600; letter-spacing:0.03em; color:#0A0C0B; background:var(--green); padding:0.8125rem 1.875rem; border-radius:4px; text-decoration:none; border:none; cursor:pointer; transition:background 0.2s ease,transform 0.15s ease; width:100%; text-align:center; }
+    .btn-primary { display:inline-block; font-family:'Inter', Arial, sans-serif; font-size:0.9375rem; font-weight:600; letter-spacing:0.03em; color:var(--deep-water); background:var(--green); padding:0.8125rem 1.875rem; border-radius:4px; text-decoration:none; border:none; cursor:pointer; transition:background 0.2s ease,transform 0.15s ease; width:100%; text-align:center; }
     .btn-primary:hover { background:var(--green-dim); }
     .btn-primary:active { transform:scale(0.97); }
     .btn-primary:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
 
-    .form-label { font-family:'Inter',sans-serif; font-size:0.8125rem; font-weight:500; letter-spacing:0.04em; color:var(--muted); display:block; margin-bottom:0.5rem; }
-    .form-input, .form-select, .form-textarea { width:100%; background:var(--bg); border:1px solid var(--border-hi); border-radius:4px; color:var(--text); font-family:'Inter',sans-serif; font-size:0.9375rem; padding:0.75rem 1rem; outline:none; transition:border-color 0.2s ease,box-shadow 0.2s ease; appearance:none; -webkit-appearance:none; }
+    .form-label { font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; font-weight:500; letter-spacing:0.04em; color:var(--muted); display:block; margin-bottom:0.5rem; }
+    .form-input, .form-select, .form-textarea { width:100%; background:var(--bg); border:1px solid var(--border-hi); border-radius:4px; color:var(--text); font-family:'Inter', Arial, sans-serif; font-size:0.9375rem; padding:0.75rem 1rem; outline:none; transition:border-color 0.2s ease,box-shadow 0.2s ease; appearance:none; -webkit-appearance:none; }
     .form-input::placeholder, .form-textarea::placeholder { color:var(--dim); }
-    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(58,232,122,0.12); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(22,163,251,0.12); }
     .form-input.error, .form-select.error, .form-textarea.error { border-color:var(--error); }
     .form-group { margin-bottom:1.375rem; }
     .form-select { background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238A9E8F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.5rem; }
@@ -45,27 +80,27 @@
 
     .gate-card { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:2.5rem; max-width:440px; margin:0 auto; }
     .submit-card { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:2.5rem; max-width:680px; margin:0 auto; }
-    .success-card { background:var(--surface-2); border:1px solid rgba(58,232,122,0.3); border-radius:8px; padding:3rem; max-width:520px; margin:0 auto; text-align:center; }
+    .success-card { background:var(--surface-2); border:1px solid rgba(22,163,251,0.3); border-radius:8px; padding:3rem; max-width:520px; margin:0 auto; text-align:center; }
 
-    .hint { font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim); margin-top:0.375rem; }
-    .error-msg { font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--error); margin-top:0.375rem; display:none; }
+    .hint { font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); margin-top:0.375rem; }
+    .error-msg { font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--error); margin-top:0.375rem; display:none; }
 
     .char-count { font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--dim); text-align:right; margin-top:0.25rem; }
-    .char-count.warn { color:#E8C83A; }
+    .char-count.warn { color:var(--amber-ink); }
 
-    .spinner { width:18px; height:18px; border:2px solid rgba(10,12,11,0.3); border-top-color:#0A0C0B; border-radius:50%; animation:spin 0.7s linear infinite; display:inline-block; vertical-align:middle; margin-right:0.5rem; }
+    .spinner { width:18px; height:18px; border:2px solid rgba(11,42,69,0.3); border-top-color:var(--deep-water); border-radius:50%; animation:spin 0.7s linear infinite; display:inline-block; vertical-align:middle; margin-right:0.5rem; }
 
-    .back-link { font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.375rem; transition:color 0.2s; margin-bottom:2rem; }
+    .back-link { font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--muted); text-decoration:none; display:inline-flex; align-items:center; gap:0.375rem; transition:color 0.2s; margin-bottom:2rem; }
     .back-link:hover { color:var(--text); }
   
     /* ── Page texture: radial gradients + subtle noise (review #133/#58) ── */
     body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
       background:
-        radial-gradient(ellipse 72% 55% at 12% 6%, rgba(58,232,122,0.06) 0%, transparent 55%),
-        radial-gradient(ellipse 62% 50% at 88% 94%, rgba(232,168,58,0.05) 0%, transparent 55%); }
+        radial-gradient(ellipse 72% 55% at 12% 6%, rgba(22,163,251,0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 62% 50% at 88% 94%, rgba(76,163,147,0.05) 0%, transparent 55%); }
     body::after { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:0.028;
       background-image:url("data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%221%22/%3E%3C/svg%3E"); background-size:220px 220px; }
-    section[style*="background:var(--bg)"], section[style*="background: var(--bg)"] { background:transparent !important; }
+    section:not(.on-dark)[style*="background:var(--bg)"], section:not(.on-dark)[style*="background: var(--bg)"] { background:transparent !important; }
   
     /* ── Ambient depth pass: hero blobs / glass photos / patterns / raised ── */
     @keyframes blobPulse {
@@ -73,14 +108,14 @@
       50%     { transform: scale(1.18) translate(-14px,12px); opacity:0.85; }
     }
     .hero-blobs { position:absolute; top:-120px; right:-100px; width:540px; height:540px; z-index:2; pointer-events:none;
-      background: radial-gradient(circle at 55% 45%, rgba(127,255,184,0.16) 0%, transparent 62%); }
+      background: radial-gradient(circle at 55% 45%, rgba(100,229,188,0.16) 0%, transparent 62%); }
     .hero-blobs::before, .hero-blobs::after { content:''; position:absolute; border-radius:50%; filter:blur(72px); will-change:transform,opacity; }
-    .hero-blobs::before { top:24px; right:110px; width:300px; height:300px; background:radial-gradient(circle, rgba(58,232,122,0.55) 0%, transparent 70%); animation:blobPulse 9s ease-in-out infinite; }
-    .hero-blobs::after  { top:150px; right:-30px; width:250px; height:250px; background:radial-gradient(circle, rgba(232,168,58,0.42) 0%, transparent 70%); animation:blobPulse 11.5s ease-in-out infinite 1.6s; }
+    .hero-blobs::before { top:24px; right:110px; width:300px; height:300px; background:radial-gradient(circle, rgba(22,163,251,0.55) 0%, transparent 70%); animation:blobPulse 9s ease-in-out infinite; }
+    .hero-blobs::after  { top:150px; right:-30px; width:250px; height:250px; background:radial-gradient(circle, rgba(76,163,147,0.42) 0%, transparent 70%); animation:blobPulse 11.5s ease-in-out infinite 1.6s; }
 
     .glass-photo { position:relative; background:rgba(255,255,255,0.045); backdrop-filter:blur(10px) saturate(120%); -webkit-backdrop-filter:blur(10px) saturate(120%);
       border:1px solid rgba(255,255,255,0.10); border-radius:14px; padding:10px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 24px rgba(0,0,0,0.45), 0 24px 60px rgba(0,0,0,0.35), 0 0 50px rgba(58,232,122,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 24px rgba(11,42,69,0.135), 0 24px 60px rgba(11,42,69,0.105), 0 0 50px rgba(22,163,251,0.06);
       transition:transform 0.3s ease, box-shadow 0.3s ease; }
     .glass-photo img { border-radius:8px; display:block; }
 
@@ -89,14 +124,15 @@
     .bg-dots::before, .bg-grid::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
       -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 80%);
               mask-image:radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 80%); }
-    .bg-dots::before { background-image:radial-gradient(rgba(240,244,241,0.05) 1px, transparent 1.6px); background-size:22px 22px; }
-    .bg-grid::before { background-image:linear-gradient(rgba(240,244,241,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(240,244,241,0.025) 1px, transparent 1px); background-size:44px 44px; }
+    .bg-dots::before { background-image:radial-gradient(rgba(11,42,69,0.05) 1px, transparent 1.6px); background-size:22px 22px; }
+    .bg-grid::before { background-image:linear-gradient(rgba(11,42,69,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(11,42,69,0.025) 1px, transparent 1px); background-size:44px 44px; }
 
-    .raised { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.45), 0 16px 36px rgba(0,0,0,0.5), 0 0 60px rgba(58,232,122,0.05) !important; }
-    .raised-amber { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.45), 0 16px 36px rgba(0,0,0,0.5), 0 0 60px rgba(232,168,58,0.05) !important; }
+    .raised { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(11,42,69,0.135), 0 16px 36px rgba(11,42,69,0.15), 0 0 60px rgba(22,163,251,0.05) !important; }
+    .raised-amber { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(11,42,69,0.135), 0 16px 36px rgba(11,42,69,0.15), 0 0 60px rgba(76,163,147,0.05) !important; }
     @media (prefers-reduced-motion: reduce) { .hero-blobs, .hero-blobs::before, .hero-blobs::after { animation:none !important; } }
   </style>
   <link rel="stylesheet" href="./mobile.css">
+  <link rel="stylesheet" href="./brand.css">
 </head>
 <body>
 
@@ -104,7 +140,7 @@
 <div style="background:var(--surface); border-bottom:1px solid var(--border); padding:0.875rem 1.5rem; display:flex; align-items:center; justify-content:space-between;">
   <a href="./" style="flex-shrink:0; display:flex; align-items:center; gap:0.875rem; text-decoration:none;">
     <img src="./logo-transparent.png" alt="GREEN-Li" style="height:30px; filter:invert(1); display:block;">
-    <span style="font-family:'Inter',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--dim);">Team Portal</span>
+    <span style="font-family:'Inter', Arial, sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--dim);">Team Portal</span>
   </a>
   <a href="./insights" class="back-link" style="margin-bottom:0;">
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -119,8 +155,8 @@
   <div id="gate-view" style="padding-top:1rem;">
     <div class="gate-card">
       <span class="eyebrow">Team Only</span>
-      <h1 style="font-family:'Space Grotesk',sans-serif; font-size:1.75rem; font-weight:700; letter-spacing:-0.02em; color:var(--text); margin-bottom:0.75rem; line-height:1.2;">Submit a post</h1>
-      <p style="font-family:'Inter',sans-serif; font-size:0.9375rem; color:var(--muted); line-height:1.65; margin-bottom:2rem;">This form is for GREEN-Li team members only. Enter the team passcode to continue.</p>
+      <h1 style="font-family:'Saira', Arial, sans-serif; font-size:1.75rem; font-weight:600; letter-spacing:-0.02em; color:var(--text); margin-bottom:0.75rem; line-height:1.2;">Submit a post</h1>
+      <p style="font-family:'Inter', Arial, sans-serif; font-size:0.9375rem; color:var(--muted); line-height:1.65; margin-bottom:2rem;">This form is for GREEN-Li team members only. Enter the team passcode to continue.</p>
 
       <div class="form-group">
         <label class="form-label" for="passcode-input">Team Passcode</label>
@@ -136,8 +172,8 @@
   <div id="form-view" style="display:none; padding-top:1rem;" class="fade-in">
     <div class="submit-card">
       <span class="eyebrow">Insights</span>
-      <h1 style="font-family:'Space Grotesk',sans-serif; font-size:1.75rem; font-weight:700; letter-spacing:-0.02em; color:var(--text); margin-bottom:0.375rem; line-height:1.2;">New post</h1>
-      <p style="font-family:'Inter',sans-serif; font-size:0.9375rem; color:var(--muted); line-height:1.65; margin-bottom:2.5rem;">Fill in the details below. Your post will appear on Insights once reviewed and published.</p>
+      <h1 style="font-family:'Saira', Arial, sans-serif; font-size:1.75rem; font-weight:600; letter-spacing:-0.02em; color:var(--text); margin-bottom:0.375rem; line-height:1.2;">New post</h1>
+      <p style="font-family:'Inter', Arial, sans-serif; font-size:0.9375rem; color:var(--muted); line-height:1.65; margin-bottom:2.5rem;">Fill in the details below. Your post will appear on Insights once reviewed and published.</p>
 
       <form id="submit-form" onsubmit="handleSubmit(event)" novalidate>
 
@@ -208,7 +244,7 @@
         <!-- Submit -->
         <div style="margin-top:2rem; border-top:1px solid var(--border); padding-top:2rem;">
           <button type="submit" class="btn-primary" id="submit-btn">Submit Post for Review</button>
-          <p style="font-family:'Inter',sans-serif; font-size:0.8125rem; color:var(--dim); margin-top:0.875rem; text-align:center;">Posts are reviewed before appearing on Insights. You'll receive a confirmation email when submitted.</p>
+          <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); margin-top:0.875rem; text-align:center;">Posts are reviewed before appearing on Insights. You'll receive a confirmation email when submitted.</p>
         </div>
 
       </form>
@@ -218,11 +254,11 @@
   <!-- SUCCESS VIEW (hidden until submitted) -->
   <div id="success-view" style="display:none; padding-top:1rem;" class="fade-in">
     <div class="success-card">
-      <div style="width:56px; height:56px; background:rgba(58,232,122,0.1); border:1px solid rgba(58,232,122,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.75rem;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#3AE87A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="width:56px; height:56px; background:rgba(22,163,251,0.1); border:1px solid rgba(22,163,251,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.75rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#16A3FB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.625rem; font-weight:700; letter-spacing:-0.02em; color:var(--text); margin-bottom:0.75rem;">Post submitted.</h2>
-      <p style="font-family:'Inter',sans-serif; font-size:1rem; color:var(--muted); line-height:1.7; margin-bottom:0.5rem;">It will appear on Insights once reviewed and published. You should receive a confirmation email shortly.</p>
+      <h2 style="font-family:'Saira', Arial, sans-serif; font-size:1.625rem; font-weight:600; letter-spacing:-0.02em; color:var(--text); margin-bottom:0.75rem;">Post submitted.</h2>
+      <p style="font-family:'Inter', Arial, sans-serif; font-size:1rem; color:var(--muted); line-height:1.7; margin-bottom:0.5rem;">It will appear on Insights once reviewed and published. You should receive a confirmation email shortly.</p>
       <p id="success-author" style="font-family:'JetBrains Mono',monospace; font-size:0.8125rem; color:var(--dim); margin-bottom:2rem;"></p>
       <a href="./insights" class="btn-primary" style="display:inline-block; text-decoration:none; width:auto; padding:0.75rem 2rem;">Back to Insights</a>
     </div>
