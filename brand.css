@@ -123,10 +123,6 @@ footer.on-dark input::placeholder { color: #8FA6BA; }
   }
 }
 
-/* ── Roadmap: completed milestones ── */
-.milestone-done .milestone-dot { background: var(--deep-blue) !important; border-color: var(--deep-blue) !important; }
-.milestone-done .milestone-status { color: var(--dim) !important; }
-
 @media (prefers-reduced-motion: reduce) {
   .btn-primary, .btn-primary-sm, .btn-amber { transition: none !important; }
 }
