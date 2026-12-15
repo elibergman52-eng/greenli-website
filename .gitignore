@@ -5,3 +5,6 @@ greenLi Website Copy.docx
 *.docx
 .vercel
 .gstack/
+
+# Rebrand kit (investor decks, source files) - never commit
+_rebrand-kit/
