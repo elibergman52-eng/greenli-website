@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Salar Brine | Applications | GREEN-Li</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta name="theme-color" content="#0B2A45">
   <meta name="description" content="GREEN-Li's M.L.E. platform recovers more lithium from salar brine operations — approximately 39% lower OpEx and over 19% capacity uplift on the same brine volume.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,8 +162,9 @@
 <!-- NAV -->
 <nav id="main-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="./" aria-label="GREEN-Li home" style="flex-shrink:0;">
-      <img src="./logo-transparent.png" alt="GREEN-Li" style="height:40px; display:block; filter:invert(1); transition:opacity 0.2s ease;">
+    <a href="./" class="site-logo-link" aria-label="GREEN-Li home">
+      <picture class="logo-on-dark"><source srcset="./brand/logo-horizontal-reversed.webp" type="image/webp"><img src="./brand/logo-horizontal-reversed.png" alt="GREEN-Li" width="640" height="152" class="site-logo"></picture>
+      <picture class="logo-on-light"><source srcset="./brand/logo-horizontal.webp" type="image/webp"><img src="./brand/logo-horizontal.png" alt="GREEN-Li" width="640" height="152" class="site-logo"></picture>
     </a>
     <div class="nav-links">
       <a href="./" class="nav-link" data-page="home">Home</a>
@@ -430,8 +433,8 @@
   <div style="max-width:1280px; margin:0 auto; padding:5rem 1.5rem 3rem;">
     <div class="footer-grid" style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:4rem;">
       <div>
-        <img src="./logo-transparent.png" alt="GREEN-Li" style="height:38px; filter:invert(1); display:block; margin-bottom:1.25rem;">
-        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.875rem; color:var(--dim); line-height:1.75; max-width:260px;">we extract lithium, efficiently, affordably, and GREEN-Li</p>
+        <picture class="footer-logo-wrap"><source srcset="./brand/logo-horizontal-reversed.webp" type="image/webp"><img src="./brand/logo-horizontal-reversed.png" alt="GREEN-Li" width="640" height="152" class="footer-logo"></picture>
+        <p class="footer-tagline">We extract aqueous lithium.</p>
       </div>
       <div>
         <p class="footer-heading">Company</p>

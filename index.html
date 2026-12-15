@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GREEN-Li | Lithium extraction from any water source</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta name="theme-color" content="#0B2A45">
   <meta name="description" content="Two complementary technologies extract aqueous lithium and manufacture battery-ready cathode materials on-site, on demand. Capture margin across the full supply chain.">
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="es" href="./es/">
@@ -401,8 +403,9 @@
 <!-- ── NAV ── -->
 <nav id="main-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="./" aria-label="GREEN-Li home" style="flex-shrink:0;">
-      <img src="./logo-transparent.png" alt="GREEN-Li" style="height:40px; display:block; filter:invert(1); transition:opacity 0.2s ease;">
+    <a href="./" class="site-logo-link" aria-label="GREEN-Li home">
+      <picture class="logo-on-dark"><source srcset="./brand/logo-horizontal-reversed.webp" type="image/webp"><img src="./brand/logo-horizontal-reversed.png" alt="GREEN-Li" width="640" height="152" class="site-logo"></picture>
+      <picture class="logo-on-light"><source srcset="./brand/logo-horizontal.webp" type="image/webp"><img src="./brand/logo-horizontal.png" alt="GREEN-Li" width="640" height="152" class="site-logo"></picture>
     </a>
     <div class="nav-links">
       <a href="./" class="nav-link nav-active" data-page="home">Home</a>
@@ -465,7 +468,7 @@
       radial-gradient(ellipse 80% 70% at 20% 65%, rgba(22,163,251,0.07) 0%, transparent 55%),
       radial-gradient(ellipse 60% 80% at 88% 10%, rgba(11,42,69,0.65) 0%, transparent 55%),
       radial-gradient(ellipse 130% 60% at 0% 90%, rgba(11,42,69,0.88) 0%, transparent 65%),
-      linear-gradient(168deg, rgba(11,42,69,0.5) 0%, rgba(11,42,69,0.96) 100%);"></div>
+      linear-gradient(168deg, rgba(11,42,69,0.74) 0%, rgba(11,42,69,0.96) 100%);"></div>
 
   <div style="position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0.045;
     background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%221%22/%3E%3C/svg%3E');
@@ -924,10 +927,8 @@
     <div class="footer-grid" style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:4rem;">
 
       <div>
-        <img src="./logo-transparent.png" alt="GREEN-Li" style="height:40px; display:block; filter:invert(1); margin-bottom:1.25rem;">
-        <p style="font-family:'Inter', Arial, sans-serif; font-size:0.875rem; color:var(--dim); line-height:1.75; max-width:260px;">
-          we extract lithium, efficiently, affordably, and GREEN-Li
-        </p>
+        <picture class="footer-logo-wrap"><source srcset="./brand/logo-horizontal-reversed.webp" type="image/webp"><img src="./brand/logo-horizontal-reversed.png" alt="GREEN-Li" width="640" height="152" class="footer-logo"></picture>
+        <p class="footer-tagline">We extract aqueous lithium.</p>
       </div>
 
       <div>

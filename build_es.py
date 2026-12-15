@@ -57,7 +57,7 @@ def translate_html(src):
             out.append(translate_segment(p))
     return "".join(out)
 
-ASSET_RE = re.compile(r'(\b(?:src|href|poster|data-src)=")\./([^"]+)(")')
+ASSET_RE = re.compile(r'(\b(?:src|srcset|href|poster|data-src)=")\./([^"]+)(")')
 def fix_assets(m):
     pre, pathv, post = m.group(1), m.group(2), m.group(3)
     head = re.split(r'[#?]', pathv, 1)[0]

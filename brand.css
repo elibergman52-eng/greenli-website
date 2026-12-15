@@ -130,3 +130,8 @@ footer.on-dark input::placeholder { color: #8FA6BA; }
 @media (prefers-reduced-motion: reduce) {
   .btn-primary, .btn-primary-sm, .btn-amber { transition: none !important; }
 }
+
+/* Closing CTA band: centred glow so it never meets the footer as a hard edge. */
+.band-cta {
+  background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(30,180,240,0.13) 0%, transparent 70%), #0B2A45 !important;
+}

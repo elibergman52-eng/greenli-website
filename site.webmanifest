@@ -1,0 +1,13 @@
+{
+  "name": "GREEN-Li",
+  "short_name": "GREEN-Li",
+  "description": "We extract aqueous lithium.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B2A45",
+  "icons": [
+    { "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
