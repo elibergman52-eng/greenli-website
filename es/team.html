@@ -36,7 +36,7 @@
       --border-hi: #BCD2DE;
       --text: var(--deep-water);
       --muted: #4A6075;
-      --dim: #5F7285;            /* darkened from #7A8C9C: 4.96:1 on white */
+      --dim: #52667A;            /* darkened from #7A8C9C: 4.7:1+ on every light surface */
       --on-dark: #FFFFFF;
       --on-dark-muted: #B7C8D6;
 
@@ -45,7 +45,7 @@
       --dcm: #4CA393;  --dcm-soft: #A7DBC3;
 
       /* accessible text shades of the accents (brand blues fail 4.5:1 as small text on white) */
-      --green-ink: #0062CC;      /* Deep Blue, darkened: 5.80:1 on white */
+      --green-ink: #005BBE;      /* Deep Blue, darkened: 6.48:1 on white */
       --amber-ink: #2A7A6B;      /* D.C.M., darkened: 5.13:1 on white */
 
       /* legacy names remapped so existing rules keep working */
@@ -56,7 +56,7 @@
       --amber-dim: #3E8F80;
       --amber-muted: rgba(76,163,147,0.12);
       --blue-muted: rgba(22,163,251,0.10);
-      --error: #D64545;
+      --error: #C53030;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
@@ -442,15 +442,15 @@
       </p>
     </div>
     <div class="investor-row">
-        <a href="https://www.earthandbeyond.ventures/portfolio" target="_blank" rel="noopener" style="text-decoration:none; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:1.75rem 1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--border-hi)'" onmouseout="this.style.borderColor='var(--border)'">
+        <a class="on-dark" href="https://www.earthandbeyond.ventures/portfolio" target="_blank" rel="noopener" style="text-decoration:none; background:var(--deep-water); border:1px solid var(--deep-water); border-radius:8px; padding:1.75rem 1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--border-hi)'" onmouseout="this.style.borderColor='var(--border)'">
           <span style="display:flex; align-items:center; justify-content:center; height:44px;"><img src="../partners/ebv.png" alt="Earth &amp; Beyond Ventures" style="height:38px; width:auto; max-width:100%; display:block; opacity:0.92;"></span>
           <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); line-height:1.5;">Inversor principal · Deeptech e infraestructura de recursos</p>
         </a>
-        <a href="https://www.sum.vc/portfolio/" target="_blank" rel="noopener" style="text-decoration:none; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:1.75rem 1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--border-hi)'" onmouseout="this.style.borderColor='var(--border)'">
+        <a class="on-dark" href="https://www.sum.vc/portfolio/" target="_blank" rel="noopener" style="text-decoration:none; background:var(--deep-water); border:1px solid var(--deep-water); border-radius:8px; padding:1.75rem 1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--border-hi)'" onmouseout="this.style.borderColor='var(--border)'">
           <span style="display:flex; align-items:center; justify-content:center; height:44px;"><img src="../partners/sum.png" alt="SUM Ventures" style="height:23px; width:auto; max-width:100%; display:block; opacity:0.92;"></span>
           <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); line-height:1.5;">Coinversor</p>
         </a>
-        <a href="https://mamanelab.sites.tau.ac.il/" target="_blank" rel="noopener" style="text-decoration:none; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:1.75rem 1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--border-hi)'" onmouseout="this.style.borderColor='var(--border)'">
+        <a class="on-dark" href="https://mamanelab.sites.tau.ac.il/" target="_blank" rel="noopener" style="text-decoration:none; background:var(--deep-water); border:1px solid var(--deep-water); border-radius:8px; padding:1.75rem 1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; transition:border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--border-hi)'" onmouseout="this.style.borderColor='var(--border)'">
           <span style="display:flex; align-items:center; justify-content:center; height:44px;"><img src="../partners/tau.png" alt="Universidad de Tel Aviv" style="height:36px; width:auto; max-width:100%; display:block; opacity:0.92;"></span>
           <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); line-height:1.5;">Research partner · Water &amp; Energy Lab</p>
         </a>

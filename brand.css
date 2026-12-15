@@ -24,8 +24,8 @@
 .nav-dropdown-menu, #mobile-menu {
   --bg: #FFFFFF; --surface: #EEF7FB; --surface-2: #E4F0F6; --surface-3: #D8E8F0;
   --border: #D6E4EC; --border-hi: #BCD2DE;
-  --text: #0B2A45; --muted: #4A6075; --dim: #5F7285;
-  --green-ink: #0062CC; --amber-ink: #2A7A6B;
+  --text: #0B2A45; --muted: #4A6075; --dim: #52667A;
+  --green-ink: #005BBE; --amber-ink: #2A7A6B;
 }
 
 body { color: var(--text); font-family: 'Inter', Arial, sans-serif; }
@@ -50,6 +50,9 @@ h3 { line-height: 1.27; font-weight: 600 !important; letter-spacing: -0.005em !i
 /* ── Buttons ── */
 .btn-primary, .btn-primary-sm, .btn-amber {
   background: var(--brand-gradient) !important;
+  /* Gradient drawn at 140% so button text never sits on the #007BFF end:
+     Deep Water text stays >= 4.5:1 across the whole label. */
+  background-size: 140% 140% !important; background-position: 0 0 !important;
   color: var(--deep-water) !important;
   border: none !important;
   box-shadow: 0 1px 2px rgba(11,42,69,0.12), 0 6px 18px rgba(0,123,255,0.16);
@@ -130,4 +133,14 @@ footer.on-dark input::placeholder { color: #8FA6BA; }
 /* Closing CTA band: centred glow so it never meets the footer as a hard edge. */
 .band-cta {
   background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(30,180,240,0.13) 0%, transparent 70%), #0B2A45 !important;
+}
+
+/* Phones: inline two-column grids stack, and grid children may shrink below
+   their content width (Saira runs wider than the old face). */
+@media (max-width: 640px) {
+  section [style*="grid-template-columns:1fr 1fr"],
+  section [style*="grid-template-columns: 1fr 1fr"],
+  section [style*="grid-template-columns:repeat(2,1fr)"],
+  section [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
+  section [style*="display:grid"] > *, section [style*="display: grid"] > * { min-width: 0; }
 }

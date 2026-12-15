@@ -30,10 +30,10 @@
   var s = document.createElement('style');
   s.textContent =
     '.lang-toggle{display:inline-flex;align-items:center;gap:0.4rem;margin-left:1.25rem;font-family:Inter,sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.07em;}' +
-    '.lang-toggle .lang-opt{color:var(--dim,#5F7285);text-decoration:none;text-transform:uppercase;transition:color 0.2s ease;padding:2px 0;}' +
+    '.lang-toggle .lang-opt{color:var(--dim,#52667A);text-decoration:none;text-transform:uppercase;transition:color 0.2s ease;padding:2px 0;}' +
     '.lang-toggle .lang-opt:hover{color:var(--text,#0B2A45);}' +
-    '.lang-toggle .lang-opt.lang-active{color:var(--green-ink,#0062CC);}' +
-    '.lang-toggle .lang-sep{color:var(--dim,#5F7285);}' +
+    '.lang-toggle .lang-opt.lang-active{color:var(--green-ink,#005BBE);}' +
+    '.lang-toggle .lang-sep{color:var(--dim,#52667A);}' +
     '.lang-toggle-mobile{margin-left:0;margin-top:0.75rem;padding-top:0.9rem;border-top:1px solid var(--border,#D6E4EC);width:100%;font-size:0.9375rem;}';
   (document.head || document.documentElement).appendChild(s);
 
