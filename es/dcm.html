@@ -362,6 +362,8 @@
         </div>
       </div>
     </div>
+
+    <aside class="review-note" data-review="dcm-econ"><span class="review-note__label">Para revisión</span><p>La presentación usa ~$175K por LCE, ~$8,5K para sales intermedias y ~175×. ¿Alineamos?</p></aside>
   </div>
 </section>
 
@@ -396,18 +398,33 @@
     <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; max-width:64ch; margin-bottom:3rem;">
       <strong style="color:var(--text); font-weight:600;">Paso 2: Transferencia al cátodo.</strong> El litio capturado se transfiere directamente al material precursor del cátodo. La salida es un polvo de cátodo listo para batería, con la química ajustada a la especificación del cliente. No hay sal intermedia, ni transporte a una refinería, ni planta de conversión.
     </p>
+    <aside class="review-note" data-review="dcm-process"><span class="review-note__label">Para revisión</span><p>Sitio: captura en fase sólida → transferencia al cátodo; NMC, LFP, LMFP, NCA. Presentación: Li disuelto + precursores FP/MFP → LFP/LMFP. ¿Cuál es la vigente?</p></aside>
+
 
     <figure class="tech-figure">
-      <!-- REVIEW: pending client approval. Graphic names CORFO, SQM Atacama and the Gelon, Shandong and Dongguan refineries, and shows profit per LCE. Replaces dcm-flow.png (old dark artwork, file kept in repo). -->
-      <a href="../graphics/dcm-unit-economics.png" target="_blank" rel="noopener" aria-label="Abrir el diagrama a tamaño completo">
+      <a href="../graphics/dcm-process-inputs.png" target="_blank" rel="noopener" aria-label="Abrir el diagrama a tamaño completo">
         <picture>
-          <source srcset="../graphics/dcm-unit-economics.webp" type="image/webp">
-          <img src="../graphics/dcm-unit-economics.png" alt="Beneficio por tonelada de carbonato de litio equivalente a lo largo de la cadena convencional (propietario, mina de salmuera de salar, refinería de cátodos) comparado con una instalación M.L.E. más D.C.M. con licencia de GREEN-Li que pasa de salmuera a cátodo listo para batería en un solo paso: unos $2K y $25,5K por LCE para la mina y la refinería, frente a unos $158K por LCE para la instalación integrada." width="3590" height="1335" loading="lazy" decoding="async">
+          <source srcset="../graphics/dcm-process-inputs.webp" type="image/webp">
+          <img src="../graphics/dcm-process-inputs.png" alt="Proceso D.C.M.: la salmuera de litio parcialmente purificada, junto con materias primas estándar (precursores de fosfato de hierro y de manganeso, ácido fosfórico, aglutinantes, negro de carbono) y energía, entra en la unidad D.C.M., que produce nanopartículas de cátodo LFP/C recubiertas de carbono y listas para batería." width="3729" height="1355" loading="lazy" decoding="async">
         </picture>
       </a>
       <p class="tech-hint" aria-hidden="true">Toque para ver a tamaño completo</p>
-      <figcaption>De la salmuera a la batería en un solo paso integrado: el propietario del litio conserva el margen que hoy se reparten las minas y las refinerías de cátodos convencionales.</figcaption>
+      <figcaption>Materias primas estándar y de bajo costo de entrada; cátodo listo para batería de salida.</figcaption>
     </figure>
+    <p class="tech-note">Precio modelado de LFP/C: US$40/kg.</p>
+
+    <figure class="tech-figure">
+      <a href="../graphics/dcm-unit-economics.png" target="_blank" rel="noopener" aria-label="Abrir el diagrama a tamaño completo">
+        <picture>
+          <source srcset="../graphics/dcm-unit-economics.webp" type="image/webp">
+          <img src="../graphics/dcm-unit-economics.png" alt="Beneficio por tonelada de carbonato de litio equivalente a lo largo de la cadena convencional (propietario, mina de salmuera de salar, refinería de cátodos) comparado con una instalación M.L.E. más D.C.M. con licencia de GREEN-Li que pasa de salmuera a cátodo listo para batería en un solo paso: unos $2K y $25,5K por LCE para la mina y la refinería, frente a unos $158K por LCE para la instalación integrada." width="3590" height="1195" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <p class="tech-hint" aria-hidden="true">Toque para ver a tamaño completo</p>
+      <figcaption>Análisis compuesto de la extracción de salmuera de salar seguida de un procesamiento convencional de cátodos. Las cifras de GREEN‑Li son extrapolaciones conservadoras de datos experimentales.</figcaption>
+    </figure>
+    <aside class="review-note" data-review="dcm-unit"><span class="review-note__label">Para revisión</span><p>Cifras pendientes de confirmación por Eitan.</p></aside>
+
   </div>
 </section>
 
@@ -508,6 +525,8 @@
       <p style="font-family:'Inter', Arial, sans-serif; font-size:1.0625rem; color:var(--muted); line-height:1.75; margin-bottom:2.5rem;">
         D.C.M. colapsa esta cadena, permitiendo a los dueños de activos de Li controlar la calidad de salida, los tiempos y la especificación de química de forma independiente de la capacidad de refinación externa.
       </p>
+      <aside class="review-note" data-review="dcm-competition"><span class="review-note__label">Para revisión</span><p>¿Sigue siendo correcto según el enfoque de competencia de la presentación?</p></aside>
+
     </div>
     <div style="display:flex; flex-direction:column; gap:1.25rem;">
       <div style="background:var(--surface-2); border:1px solid var(--border-hi); border-radius:8px; padding:1.5rem;">
@@ -602,6 +621,8 @@
         <p style="font-family:'JetBrains Mono',monospace; font-size:0.6875rem; color:var(--dim);">TRL 9</p>
       </div>
     </div>
+
+    <aside class="review-note" data-review="roadmap"><span class="review-note__label">Para revisión</span><p>Pilotos de prueba antes de las fechas de “listo para piloto”: confirmar el calendario.</p></aside>
   </div>
 </section>
 
@@ -699,7 +720,7 @@
       </div>
     </div>
     <div style="border-top:1px solid var(--border); padding-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-      <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim);">© 2026 GREEN-Li. Todos los derechos reservados.</p>
+      <p style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim);">© 2026 GREEN‑Li. Todos los derechos reservados.</p>
       <a href="mailto:daniel@green.li" style="font-family:'Inter', Arial, sans-serif; font-size:0.8125rem; color:var(--dim); text-decoration:none;">daniel@green.li</a>
     </div>
   </div>

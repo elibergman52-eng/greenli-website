@@ -144,3 +144,30 @@ footer.on-dark input::placeholder { color: #8FA6BA; }
   section [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
   section [style*="display:grid"] > *, section [style*="display: grid"] > * { min-width: 0; }
 }
+
+/* Short notes under technology figures (patent line, modelled price). */
+.tech-note {
+  max-width: 1100px; margin: -1rem auto 2.5rem; text-align: center;
+  font-family: 'Inter', Arial, sans-serif; font-size: 0.9375rem; line-height: 1.6; color: var(--muted);
+}
+
+/* Worked example (groundwater page). */
+.example-stat {
+  max-width: 68ch; margin: 0.5rem 0 2rem; padding: 1.25rem 1.5rem;
+  background: #FFFFFF; border: 1px solid var(--border); border-left: 3px solid var(--lithium-blue); border-radius: 10px;
+}
+.example-stat__value { font-family: 'Saira', Arial, sans-serif; font-size: 1.75rem; font-weight: 500; line-height: 1.2; color: var(--text); margin-bottom: 0.375rem; }
+.example-stat__text { font-family: 'Inter', Arial, sans-serif; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
+
+/* ── PREVIEW ONLY: client review notes. Remove at launch: grep -rn 'review-note' . ── */
+.review-note {
+  display: block; max-width: 68ch; margin: 1rem 0; padding: 12px 16px;
+  background: #EEF7FB; border: 2px dashed #007BFF; border-radius: 8px;
+  font-family: 'Inter', Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #0B2A45;
+  text-align: left; position: relative; z-index: 2;
+}
+.review-note p { margin: 0; color: #0B2A45; font-size: 14px; line-height: 1.5; }
+.review-note__label {
+  display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: #005BBE;
+}

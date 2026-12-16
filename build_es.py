@@ -23,23 +23,34 @@ SPLIT_RE = re.compile(r'(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<
 TEXT_RE = re.compile(r'(>)([^<>]+)(<)')
 ATTR_RE = re.compile(r'(placeholder|aria-label|alt|title|content)="([^"]*)"')
 
+NB_NAME = "GREEN\u2011Li"   # visible text uses a non-breaking hyphen so the name never wraps
+
+
+def lookup(key):
+    """Dictionary keys use GREEN\u2011Li; attributes and <title> use GREEN-Li."""
+    if key in TR:
+        return TR[key]
+    return TR.get(key.replace("GREEN-Li", NB_NAME))
+
+
 def tr_text(m):
     pre, body, post = m.group(1), m.group(2), m.group(3)
     raw = html.unescape(body)
     key = re.sub(r'\s+', ' ', raw).strip()
-    if key in TR:
+    if lookup(key) is not None:
         # preserve leading/trailing whitespace of the original fragment
         lead = body[:len(body) - len(body.lstrip())]
         trail = body[len(body.rstrip()):]
-        out = html.escape(TR[key], quote=False)
+        out = html.escape(lookup(key), quote=False)
         return pre + lead + out + trail + post
     return m.group(0)
 
 def tr_attr(m):
     name, val = m.group(1), m.group(2)
     key = re.sub(r'\s+', ' ', html.unescape(val)).strip()
-    if key in TR:
-        return name + '="' + html.escape(TR[key], quote=True) + '"'
+    if lookup(key) is not None:
+        val = lookup(key).replace(NB_NAME, "GREEN-Li")   # search/sharing see the standard spelling
+        return name + '="' + html.escape(val, quote=True) + '"'
     return m.group(0)
 
 def translate_segment(seg):
@@ -69,6 +80,8 @@ def build(page):
     src = open(os.path.join(ROOT, page), encoding="utf-8").read()
     src = translate_html(src)
     src = ASSET_RE.sub(fix_assets, src)
+    # <title> keeps the regular hyphen
+    src = re.sub(r'<title>.*?</title>', lambda m: m.group(0).replace(NB_NAME, "GREEN-Li"), src, count=1, flags=re.S)
     # lang attribute
     src = re.sub(r'<html\b[^>]*>', '<html lang="es">', src, count=1)
     # hreflang alternates after <head>
